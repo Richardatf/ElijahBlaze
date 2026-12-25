@@ -3,6 +3,9 @@ import Link from "next/link";
 import { CodexArchive } from "./CodexArchive";
 import { SignalSignup } from "./SignalSignup";
 import { SyncExperience } from "./SyncExperience";
+import SagaTrailer from "./SagaTrailer";
+import { saga } from "./books/saga";
+import BeneathEdenAmazonLink from "./books/BeneathEdenAmazonLink";
 
 const milestones = [
   ["Player movement", "complete"], ["Camera system", "complete"],
@@ -11,20 +14,13 @@ const milestones = [
   ["Gate objective", "next"],
 ];
 
-const saga = [
-  ["Beneath Eden", "Curiosity"], ["The Guardian’s Dream", "Trust"],
-  ["The Garden Below", "Discovery"], ["The Shattered Architecture", "Identity"],
-  ["The Seven Echoes", "Sacrifice"], ["The Last Kavanah", "Choice"],
-  ["The Flame Above Eden", "Restoration"],
-];
-
 export default function Home() {
   return (
     <main id="main-content">
       <a className="skip-link" href="#gateway">Skip to the universe</a>
       <header className="nav-shell">
         <a className="brand" href="#home" aria-label="Elijah Blaze home"><span className="brand-mark">EB</span><span>ELIJAH BLAZE</span></a>
-        <nav aria-label="Primary navigation"><Link href="/game">Game</Link><Link href="/books">Books</Link><Link href="/comics">Comics</Link><a href="#synchronization">Sync</a><a href="#codex">Codex</a><a href="#studio">Studio</a></nav>
+        <nav aria-label="Primary navigation"><Link href="/books">Books</Link><Link href="/game">Game</Link><Link href="/comics">Comics</Link><a href="#synchronization">Sync</a><a href="#codex">Codex</a><a href="#studio">Studio</a></nav>
         <a className="nav-signal" href="#signal"><span />SIGNAL LIVE</a>
       </header>
 
@@ -38,18 +34,20 @@ export default function Home() {
         <h1>ELIJAH<br/><em>BLAZE</em></h1>
         <p className="hero-tag">Some dreams are not your own.</p>
         <p className="hero-copy">Elijah Blue is sixteen, curious, and increasingly haunted by dreams of a place that should not exist. Beneath the Arizona desert waits AZEL—an ancient living architecture whose sleeping mind is slowly becoming entangled with his own.</p>
-        <div className="hero-actions"><Link className="button primary" href="/books">Enter Beneath Eden <span>↗</span></Link><a className="button text-button" href="#synchronization">Begin Synchronization <span>↓</span></a></div>
+        <div className="hero-actions"><Link className="button primary" href="/books/beneath-eden">Read Beneath Eden <span>↗</span></Link><BeneathEdenAmazonLink /><a className="button text-button" href="#synchronization">Begin Synchronization <span>↓</span></a></div>
         <div className="hero-index"><span>16-YEAR-OLD DREAMER</span><span>ARIZONA / EARTH</span><span>SYNC STATUS: <b>EMERGING</b></span></div>
       </section>
 
-      <aside className="transmission-band" aria-label="Current Elijah Blaze transmission"><span>TRANSMISSION // 001</span><p><strong>BENEATH EDEN</strong> The first door is opening.</p><a href="#signal">Receive the next signal <b>↗</b></a></aside>
+      <aside className="transmission-band" aria-label="Current Elijah Blaze transmission"><span>TRANSMISSION // 001</span><p><strong>BENEATH EDEN</strong> Two manuscripts ready to explore.</p><a href="#signal">Receive the next signal <b>↗</b></a></aside>
+
+      <SagaTrailer />
 
       <section className="section codex" id="gateway">
-        <div className="section-heading"><div><p className="kicker">THE ELIJAH BLAZE UNIVERSE</p><h2>ONE MYSTERY.<br/><i>THREE DOORS.</i></h2></div><p className="lead">Enter through the novels, the comics, or the playable Hollow Court. Each medium reveals a different layer of the same buried world.</p></div>
+        <div className="section-heading"><div><p className="kicker">THE ELIJAH BLAZE UNIVERSE</p><h2>ONE MYSTERY.<br/><i>THREE DOORS.</i></h2></div><p className="lead">Enter through the novels, the comics, or the Hollow Court game in development. Each medium reveals a different layer of the same buried world.</p></div>
         <div className="system-strip">
           <article><span>01 / NOVELS</span><h3>Beneath Eden</h3><p>Follow Elijah Blue from the first impossible dreams to the awakening of AZEL.</p><Link className="button text-button" href="/books">Explore the saga ↗</Link></article>
           <article><span>02 / COMICS</span><h3>Stories beside the saga</h3><p>Recovered histories, alternate viewpoints, and visual stories from the hidden architecture.</p><Link className="button text-button" href="/comics">Open the comic slate ↗</Link></article>
-          <article><span>03 / GAME</span><h3>The Hollow Court</h3><p>Step inside the prototype and experience the architecture as a place that reacts to intention.</p><Link className="button text-button" href="/game">Follow development ↗</Link></article>
+          <article><span>03 / GAME</span><h3>The Hollow Court</h3><p>Follow the development of a prototype where architecture reacts to intention.</p><Link className="button text-button" href="/game">Follow development ↗</Link></article>
         </div>
       </section>
 
@@ -62,8 +60,8 @@ export default function Home() {
 
       <section className="books section" id="books-preview">
         <div className="book-art"><div className="book-cover"><p>A NOVEL</p><div className="glyph">◈</div><h3>BENEATH<br/><em>EDEN</em></h3><small>BOOK ONE OF THE ELIJAH BLAZE SAGA</small></div><div className="book-shadow"/></div>
-        <div className="book-copy"><p className="kicker">02 / THE BOOKS</p><h2>Before Elijah Blaze,<br/>there was <i>Elijah Blue.</i></h2><blockquote>“Some dreams are not your own.”</blockquote><p>Book One begins a seven-part saga of discovery, moral courage, and an impossible relationship between a boy and the intelligence sleeping below his world.</p><div className="book-meta"><span><small>FORMAT</small>NOVEL</span><span><small>SERIES</small>01 / 07</span><span><small>STATUS</small>IN DEVELOPMENT</span></div><Link className="button primary" href="/books">Open Beneath Eden <span>↗</span></Link></div>
-        <div className="saga-roadmap"><p>THE SEVEN-BOOK SAGA</p>{saga.map(([title,theme],i)=><article className={i===0?'active':''} key={title}><span>0{i+1}</span><div><b>{title}</b></div><small>{theme}</small></article>)}</div>
+        <div className="book-copy"><p className="kicker">02 / THE BOOKS</p><h2>Before Elijah Blaze,<br/>there was <i>Elijah Blue.</i></h2><blockquote>“Some dreams are not your own.”</blockquote><p>Two completed novels begin a seven-book saga of discovery, moral courage, and the mysteries of a living architecture. Read genuine Chapter One openings, or explore the story and coloring book.</p><div className="book-meta"><span><small>FORMAT</small>NOVEL</span><span><small>SERIES</small>01 / 07</span><span><small>STATUS</small>MANUSCRIPT COMPLETE</span></div><div className="home-book-actions"><Link className="button primary" href="/books">Explore the reading room <span>↗</span></Link><BeneathEdenAmazonLink /><Link className="button text-button" href="/books#coloring-book">Story &amp; coloring book ↗</Link></div></div>
+        <div className="saga-roadmap"><p>THE SEVEN-BOOK SAGA</p>{saga.map(book=><article className={book.status==="complete"?"active":""} key={book.slug}><span>{book.number}</span><div><b>{book.status==="complete"?<Link href={`/books/${book.slug}`}>{book.title} ↗</Link>:book.title}</b><p>{book.status==="complete"?"Manuscript complete · Opening preview":"Planned volume"}</p></div><small>{book.theme}</small></article>)}</div>
       </section>
 
       <section className="codex section" id="codex">

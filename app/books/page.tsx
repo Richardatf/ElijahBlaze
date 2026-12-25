@@ -1,20 +1,81 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import BooksNav from "./BooksNav";
+import BeneathEdenAmazonLink from "./BeneathEdenAmazonLink";
+import { saga, completedBooks } from "./saga";
 
-const saga = [
-  ["01","Beneath Eden","Curiosity","Elijah Blue begins dreaming of places he has never seen and follows an anomaly toward West Ridge."],
-  ["02","The Guardian’s Dream","Trust","The connection becomes two-way. Elijah and AZEL begin to dream each other."],
-  ["03","The Garden Below","Discovery","The buried world opens, and AZEL is revealed as far more than a machine."],
-  ["04","The Shattered Architecture","Identity","Damage within the ancient system forces Elijah to ask where he ends and AZEL begins."],
-  ["05","The Seven Echoes","Sacrifice","Seven surviving echoes reveal incompatible pieces of the forgotten age."],
-  ["06","The Last Kavanah","Choice","Power reaches its limit; intention decides what the architecture will become."],
-  ["07","The Flame Above Eden","Restoration","The hidden truth reaches the surface, and Elijah must restore without ruling."],
-];
+export const metadata: Metadata = {
+  title: "Books & Reading Room | Elijah Blaze",
+  description: "Discover the seven-book Elijah Blaze saga. Read genuine chapter openings of Beneath Eden and The Guardian’s Dream, and discover the story and coloring book.",
+  alternates: { canonical: "/books" },
+  openGraph: { title: "Books & Reading Room | Elijah Blaze", url: "/books" },
+};
 
-export default function BooksPage(){
- return <main id="main-content">
-  <header className="nav-shell"><Link className="brand" href="/"><span className="brand-mark">EB</span><span>ELIJAH BLAZE</span></Link><nav><Link href="/">Home</Link><Link href="/game">Game</Link><Link href="/comics">Comics</Link><a href="#saga">Saga</a></nav><Link className="nav-signal" href="/#signal"><span/>SIGNAL LIVE</Link></header>
-  <section className="books section" style={{paddingTop:150}}><div className="book-art"><div className="book-cover"><p>BOOK ONE</p><div className="glyph">◈</div><h3>BENEATH<br/><em>EDEN</em></h3><small>THE ELIJAH BLAZE SAGA</small></div><div className="book-shadow"/></div><div className="book-copy"><p className="kicker">THE NOVEL</p><h2>Some dreams<br/>are <i>not your own.</i></h2><blockquote>Before Elijah Blaze, there was Elijah Blue.</blockquote><p>Sixteen-year-old Elijah Blue has always been curious about the empty places on maps. Then his dreams begin showing him places that should not exist. The deeper he follows the mystery, the more impossible the question becomes: is something beneath the desert reaching into his mind—or has part of him always belonged there?</p><div className="book-meta"><span><small>BOOK</small>01 / 07</span><span><small>GENRE</small>YA MYSTERY / SF</span><span><small>STATUS</small>IN DEVELOPMENT</span></div></div>
-  <div className="saga-roadmap" id="saga"><p>THE SEVEN BOOKS</p>{saga.map(([num,title,theme,copy],i)=><article className={i===0?"active":""} key={title}><span>{num}</span><div><b>{title}</b><p>{copy}</p></div><small>{theme}</small></article>)}</div></section>
-  <section className="section codex"><div className="section-heading"><div><p className="kicker">BOOK ONE PROMISE</p><h2>MYSTERY<br/><i>BEFORE MECH.</i></h2></div><p className="lead">Readers meet Elijah Blue before they meet Elijah Blaze. AZEL is felt before he is seen. The bond begins in dreams long before either understands what is happening.</p></div><div className="system-strip"><article><span>ELIJAH</span><h3>Curious before chosen.</h3><p>His persistence earns discovery; destiny does not hand it to him.</p></article><article><span>AZEL</span><h3>Architecture before armor.</h3><p>The guardian form is only one expression of a much larger living system.</p></article><article><span>THE BOND</span><h3>Symbiosis before power.</h3><p>Each mind changes the other. Neither remains merely what it was.</p></article></div></section>
- </main>
+export default function BooksPage() {
+  return <main id="main-content" className="reading-hub">
+    <a className="skip-link" href="#reading-room">Skip to the reading room</a>
+    <BooksNav />
+    <section className="books-hero" id="reading-room">
+      <div>
+        <p className="kicker">THE ELIJAH BLAZE SAGA / READING ROOM</p>
+        <h1>Some dreams<br/>are <i>not your own.</i></h1>
+        <p className="books-hero-lead">Before Elijah Blaze, there was Elijah Blue. Follow a sixteen-year-old dreamer into an ancient mystery beneath the Arizona desert.</p>
+        <p className="books-author">Seven novels by Richard Allen Lee. Two completed manuscripts, five planned volumes.</p>
+        <div className="reading-actions">
+          <Link className="button primary" href="/books/beneath-eden">Read the first opening <span aria-hidden="true">↗</span></Link>
+          <BeneathEdenAmazonLink />
+          <a className="button text-button" href="#coloring-book">Story &amp; coloring book <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div className="books-hero-seal" aria-hidden="true"><span>◈</span><span>01</span><small>THE FIRST DOOR</small></div>
+    </section>
+    <section className="reading-shelf" aria-labelledby="shelf-heading">
+      <div className="reading-heading">
+        <div><p className="kicker">START YOUR JOURNEY</p><h2 id="shelf-heading">The first two novels</h2></div>
+        <p>Read the opening passages from the actual manuscripts, not adaptations. Book II is best read after Book I.</p>
+      </div>
+      <div className="reading-grid">
+        {completedBooks.map(book => <article className="reading-card" key={book.slug}>
+          <div className={`reading-tile reading-tile-${book.number}`} aria-hidden="true"><span>BOOK {book.number}</span><b>{book.number === "01" ? "◈" : "◎"}</b><span>{book.theme.toUpperCase()}</span></div>
+          <div className="reading-card-copy">
+            <p className="reading-status"><span aria-hidden="true">●</span> Manuscript complete</p>
+            <h3>{book.title}</h3>
+            <p>{book.copy}</p>
+            <div className="card-reading-actions"><Link className="button primary" href={`/books/${book.slug}`}>Read opening <span aria-hidden="true">↗</span></Link>{book.number === "01" && <BeneathEdenAmazonLink />}</div>
+          </div>
+        </article>)}
+      </div>
+      <p className="reading-note">These are limited manuscript previews. Book I has an Amazon listing; see the retailer for current formats, availability and pricing. Release details for Book II have not yet been announced.</p>
+    </section>
+    <section className="reading-coloring" id="coloring-book" aria-labelledby="coloring-title">
+      <Image src="/assets/beneath-eden-coloring-cover.webp" alt="The Beneath Eden Story and Coloring Book cover: Elijah and the blue-and-gold ancient Bearer with a Star of David chest emblem in a garden" width={560} height={724} sizes="(max-width: 700px) 72vw, 280px" />
+      <div>
+        <p className="kicker">A DIFFERENT WAY TO EXPLORE</p>
+        <h2 id="coloring-title">Beneath Eden:<br/><i>The Story &amp; Coloring Book</i></h2>
+        <p className="reading-status"><span aria-hidden="true">●</span> Illustrated manuscript prepared</p>
+        <p>Meet Elijah, discover the hidden garden, and bring the story to life with your own colors. This companion edition pairs short story passages with 28 adventures to read and color.</p>
+        <p className="reading-note">The story and coloring book introduces younger readers to the universe. Edition availability will be announced when confirmed.</p>
+        <Link href="/#signal" className="button primary">Follow release news <span aria-hidden="true">↗</span></Link>
+      </div>
+    </section>
+    <section className="reading-roadmap" id="saga" aria-labelledby="saga-heading">
+      <div className="reading-heading">
+        <div><p className="kicker">READ IN ORDER</p><h2 id="saga-heading">The seven-book saga</h2></div>
+        <p>A journey from curiosity to restoration. Planned volumes may evolve as the series develops.</p>
+      </div>
+      <ol className="reading-series">
+        {saga.map(book => <li key={book.slug}>
+          <span className="reading-number">{book.number}</span>
+          <div><h3>{book.title}</h3><p>{book.copy}</p></div>
+          <div className="reading-series-meta"><span>{book.theme}</span>{book.status === "complete" ? <Link href={`/books/${book.slug}`}>Read opening ↗</Link> : <small>Planned volume</small>}{book.number === "01" && <BeneathEdenAmazonLink className="series-amazon" />}</div>
+        </li>)}
+      </ol>
+    </section>
+    <section className="reading-footer-cta">
+      <p className="kicker">MORE OF THE HIDDEN WORLD</p><h2>Every door reveals something different.</h2>
+      <p>Explore the comics slate, the game development roadmap, or the living Blaze Codex.</p>
+      <div className="reading-actions"><Link className="button text-button" href="/comics">Comics ↗</Link><Link className="button text-button" href="/game">Game ↗</Link><Link className="button text-button" href="/#codex">Codex ↗</Link></div>
+    </section>
+  </main>;
 }
